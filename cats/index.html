@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Purr in pixels</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#17111a;color:#ffeeb0;font:20px/1.3 "Pixelify Sans",ui-monospace,monospace;overflow:hidden}
+#stage{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:manipulation;cursor:crosshair}
+#card{position:fixed;left:max(3vw,20px);top:max(4vh,20px);width:min(290px,25vw);visibility:hidden;pointer-events:none;text-shadow:3px 3px 0 #17111a}
+h1{font-weight:600;font-size:clamp(40px,4.6vw,64px);line-height:1;margin:0 0 8px}
+p{margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+button,nav a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;font:600 18px/1 "Pixelify Sans",ui-monospace,monospace;color:#2a1722;background:#f7cf5f;border:0;border-radius:0;box-shadow:inset -4px -4px 0 #c98a2b,inset 4px 4px 0 #fff0a6;text-decoration:none;text-shadow:none;cursor:pointer}
+button:hover,nav a:hover{background:#ffe08a}
+button:active,nav a:active{box-shadow:inset 4px 4px 0 #c98a2b}
+button:focus-visible,nav a:focus-visible{outline:4px solid #fff;outline-offset:4px}
+#oneko{transform:scale(2);transition:opacity .4s steps(4)}
+@media(max-aspect-ratio:13/10){
+ #card{left:0;right:0;top:auto;bottom:0;width:auto;padding:20px}
+ h1{font-size:44px}p{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Pixel art of a black cat and a ginger cat nuzzling inside a golden cloak in a flower meadow, after Klimt's The Kiss."></canvas>
+<section id="card">
+  <h1>The Purr</h1>
+  <p>Pet the cats. Plant some flowers.</p>
+  <nav><button id="again" type="button">Play again</button><button id="sound" type="button" aria-pressed="true">Sound on</button><a href="../index.html">See The Kiss</a></nav>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="module">import { zzfx, ZZFX } from "https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFX.min.js"; Object.assign(window, { zzfx, ZZFX });</script>
+<script src="vendor/oneko.js" data-cat="vendor/oneko.gif" data-persist-position="false"></script>
+<script src="vendor/sounds.js"></script>
+<script src="cats.js"></script>
+</body>
+</html>

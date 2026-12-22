@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Kiss in gold</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Kiss">
+<meta property="og:description" content="Move the light, touch the gold.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#1b130b;color:#fbefc9;font:17px/1.45 "Josefin Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+#wait{position:fixed;inset:0;display:grid;place-content:center;margin:0;padding:24px;text-align:center;color:#e3bd5a;pointer-events:none}
+#card{position:fixed;left:max(3vw,20px);top:max(4vh,20px);width:min(270px,23vw);visibility:hidden;pointer-events:none;text-shadow:0 1px 10px #2a1c06,0 0 3px #2a1c06}
+h1{font:400 clamp(38px,4.4vw,60px)/1 Federo,"Josefin Sans",serif;margin:0 0 8px}
+#card p{margin:0 0 16px}
+.close h1,.close #card p{display:none}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+button,nav a{pointer-events:auto;display:inline-flex;align-items:center;text-decoration:none;text-shadow:none;min-height:44px;padding:8px 16px 6px;font:600 16px/1 "Josefin Sans",system-ui,sans-serif;color:#2a1c06;background:#e8c358;border:0;border-radius:2px;cursor:pointer}
+button:hover,nav a:hover{background:#f7dc85}
+button:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* oneko patisiyle butonu sağa iter: dört vuruş, sonra kısa mola */
+.push{display:inline-flex;align-items:flex-end;padding-right:16px}
+.push i{width:48px;height:48px;margin-right:-1px;background:url(cats/vendor/oneko.gif) -96px -96px/384px 192px;image-rendering:pixelated;animation:paw 2.8s infinite,follow 2.8s infinite}
+.push a{animation:shove 2.8s infinite}
+.push:hover i,.push:hover a,.push:focus-within i,.push:focus-within a{animation-play-state:paused}
+@keyframes paw{0%,14%,28%,42%,56%,100%{background-position:-96px -96px;animation-timing-function:step-end}7%,21%,35%,49%{background-position:-96px -144px;animation-timing-function:step-end}}
+@keyframes shove{0%,7%{transform:none}10%,21%{transform:translateX(4px)}24%,35%{transform:translateX(8px)}38%,49%{transform:translateX(12px)}52%,68%{transform:translateX(16px)}84%,100%{transform:none}}
+@keyframes follow{0%,11%{transform:none}14%,25%{transform:translateX(4px)}28%,39%{transform:translateX(8px)}42%,53%{transform:translateX(12px)}56%,68%{transform:translateX(16px)}84%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.push i,.push a{animation:none}}
+@media(max-aspect-ratio:13/10){
+ #card{left:0;right:0;top:auto;bottom:0;width:auto;padding:60px 20px 20px;background:linear-gradient(transparent,#1c1507d9 45%)}
+ h1{font-size:36px}
+ /* üst sıra: yüzler + kediler, alt sıra: Play again (sağ alttaki etikete değmez) */
+ nav{gap:6px 8px;align-items:flex-end}
+ button,nav a{padding-inline:12px;white-space:nowrap}
+ nav::after{content:"";flex-basis:100%;order:1}
+ #again{order:2}
+ .push{padding-right:0}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Animated version of Klimt's The Kiss: a couple embracing inside a golden cloak at the edge of a flower meadow."></canvas>
+<p id="wait">Preparing the gold leaf…</p>
+<section id="card">
+  <h1>The Kiss</h1>
+  <p>Move the light, touch the gold.</p>
+  <nav><button id="near" type="button" aria-pressed="false">See their faces</button><button id="again" type="button">Play again</button><span class="push"><i aria-hidden="true"></i><a href="cats/index.html">Meet the cats</a></span></nav>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="js/vendor/poisson-disk-sampling.js"></script>
+<script src="js/vendor/figures.js"></script>
+<script src="js/webgl-noise.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/ornaments.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
